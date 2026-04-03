@@ -35,7 +35,7 @@ def parse_args():
     )
     parser.add_argument(
         "--stops",
-        choices=["ANY", "NON_STOP", "ONE_STOP", "TWO_PLUS_STOPS"],
+        choices=["ANY", "NON_STOP", "ONE_STOP_OR_FEWER", "TWO_OR_FEWER_STOPS"],
         default="ANY",
         help="Maximum stops (default: ANY)",
     )
@@ -154,10 +154,10 @@ def main():
 
     # Resolve stops
     stops_map = {
-        "ANY": None,
+        "ANY": MaxStops.ANY,
         "NON_STOP": MaxStops.NON_STOP,
-        "ONE_STOP": MaxStops.ONE_STOP,
-        "TWO_PLUS_STOPS": MaxStops.TWO_PLUS_STOPS,
+        "ONE_STOP_OR_FEWER": MaxStops.ONE_STOP_OR_FEWER,
+        "TWO_OR_FEWER_STOPS": MaxStops.TWO_OR_FEWER_STOPS,
     }
     max_stops = stops_map[args.stops]
 
@@ -202,8 +202,7 @@ def main():
         "seat_type": seat_type,
         "sort_by": sort_by,
     }
-    if max_stops is not None:
-        filter_kwargs["stops"] = max_stops
+    filter_kwargs["stops"] = max_stops
 
     filters = FlightSearchFilters(**filter_kwargs)
 
